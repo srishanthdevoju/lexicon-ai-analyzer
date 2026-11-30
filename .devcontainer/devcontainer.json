@@ -1,0 +1,14 @@
+{
+  "name": "Lexicon AI",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [
+    5173
+  ],
+  "postCreateCommand": "npm install && pip install -r smart_document/backend/requirements.txt",
+  "postStartCommand": "bash scripts/start.sh"
+}

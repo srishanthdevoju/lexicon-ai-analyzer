@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {NavLink} from 'react-router-dom';
+import {PanelLeft,Scale} from 'lucide-react';
+const links={dashboard:'Overview',upload:'Analyze contract',library:'Document library',history:'History','split-view':'Compare versions',negotiate:'Negotiation',analytics:'Analytics',notes:'Notes',settings:'Settings'};
+export default function Shell({children,title}){const [open,toggle]=useState(true);return <div className="min-h-screen bg-slate-50"><header className="flex items-center gap-4 bg-emerald-950 text-white px-6 py-4"><button aria-label="Toggle sidebar" onClick={()=>toggle(!open)}><PanelLeft/></button><Scale/> Lexicon AI <span>{title}</span></header><div className="flex flex-wrap md:flex-nowrap">{open&&<aside className="w-full md:w-56 shrink-0 bg-white p-4">{Object.entries(links).map(([path,label])=><NavLink key={path} className="block p-2 hover:bg-emerald-50" to={'/'+path}>{label}</NavLink>)}</aside>}<main className="p-5 grow min-w-0">{children}</main></div></div>}

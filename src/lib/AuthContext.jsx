@@ -1,0 +1,5 @@
+import React,{createContext,useContext,useEffect,useState} from 'react';import {supabase} from './supabase';
+const Context=createContext(null);const localUser={email:'Local workspace'};
+async function check(operation){const {error}=await operation;if(error)throw error;}
+export function AuthProvider({children}){const [session,set]=useState(null),[loading,busy]=useState(Boolean(supabase));useEffect(()=>{if(!supabase)return;const {data}=supabase.auth.onAuthStateChange((_,s)=>{set(s);busy(false)});return ()=>data.subscription.unsubscribe()},[]);const user=session?.user||(!supabase?localUser:null);return <Context.Provider value={{user,session,loading,isAuthenticated:Boolean(user),userRole:'analyst',signOut:()=>supabase?.auth.signOut(),resetPasswordForEmail:email=>check(supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/reset-password'})),updatePassword:password=>check(supabase.auth.updateUser({password}))}}>{children}</Context.Provider>}
+export const useAuth=()=>useContext(Context);
